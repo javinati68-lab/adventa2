@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: Advent</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Nunito for crisp readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for clean icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Nunito', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth transitions */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Nunito', 'Inter', sans-serif;
+    }
+
+    /* Signature Shiny Blue Border required around Name, Date, and all Answer Boxes */
+    .shiny-blue-box {
+      border: 2.5px solid #2563eb !important;
+      box-shadow:
+        0 0 12px rgba(37, 99, 235, 0.45),
+        0 0 4px rgba(96, 165, 250, 0.7),
+        inset 0 0 6px rgba(147, 197, 253, 0.35) !important;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .shiny-blue-box:focus,
+    .shiny-blue-box:focus-within {
+      border-color: #3b82f6 !important;
+      box-shadow:
+        0 0 18px rgba(59, 130, 246, 0.75),
+        0 0 6px rgba(191, 219, 254, 0.9),
+        inset 0 0 8px rgba(147, 197, 253, 0.5) !important;
+      outline: none;
+    }
+
+    .dark .shiny-blue-box {
+      border-color: #38bdf8 !important;
+      box-shadow:
+        0 0 14px rgba(56, 189, 248, 0.5),
+        0 0 4px rgba(125, 211, 252, 0.65),
+        inset 0 0 6px rgba(56, 189, 248, 0.25) !important;
+    }
+
+    .dark .shiny-blue-box:focus,
+    .dark .shiny-blue-box:focus-within {
+      border-color: #7dd3fc !important;
+      box-shadow:
+        0 0 20px rgba(56, 189, 248, 0.85),
+        inset 0 0 8px rgba(125, 211, 252, 0.45) !important;
+    }
+
+    /* Locked input styling */
+    .locked-field {
+      opacity: 0.92;
+      cursor: not-allowed !important;
+      pointer-events: none;
+    }
+
+    /* Puzzle grid tiles */
+    .puzzle-slot {
+      aspect-ratio: 1 / 1;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .puzzle-piece {
+      touch-action: manipulation;
+      user-select: none;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .puzzle-piece:active {
+      cursor: grabbing;
+      transform: scale(1.04);
+    }
+
+    .puzzle-piece.selected-tile {
+      outline: 3px solid #f59e0b;
+      transform: scale(1.05);
+      z-index: 10;
+    }
+
+    /* Word chips for Activity 8 */
+    .word-chip {
+      touch-action: manipulation;
+      user-select: none;
+      cursor: grab;
+      transition: all 0.15s ease;
+    }
+
+    .word-chip:hover:not(.locked-chip) {
+      transform: translateY(-2px);
+    }
+
+    .word-chip:active:not(.locked-chip) {
+      cursor: grabbing;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.4);
+      border-radius: 9999px;
+    }
+
+    /* Print Styles: Start cleanly at the very top of the page */
+    @media print {
+      @page {
+        margin: 0.5in;
+        size: auto;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+
+      .no-print,
+      header,
+      nav,
+      #section-nav-bar,
+      .activity-section,
+      #intro-section,
+      #toast-banner {
+        display: none !important;
+      }
+
+      #results-section {
+        display: block !important;
+        position: static !important;
+        top: 0 !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        width: 100% !important;
+      }
+
+      #results-section * {
+        color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .dark #results-section,
+      .dark #results-section .bg-slate-800,
+      .dark #results-section .bg-slate-900 {
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+
+      .dark #results-section .text-slate-100,
+      .dark #results-section .text-slate-200,
+      .dark #results-section .text-slate-300,
+      .dark #results-section .text-white {
+        color: #0f172a !important;
+      }
+
+      canvas {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Non-blocking Toast / Notification Banner (never uses alert()) -->
+  <div id="toast-banner" class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-2xl px-5 py-3.5 shadow-2xl border border-blue-400 bg-slate-900 text-white dark:bg-slate-800 transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <i id="toast-icon" class="fa-solid fa-circle-info text-blue-400 text-lg mt-0.5"></i>
+      <p id="toast-message" class="text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title & Advent Emblem -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-700 via-purple-700 to-blue-600 flex items-center justify-center text-amber-300 shadow-md shrink-0">
+          <i class="fa-solid fa-candle-holder text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-indigo-950 dark:text-white leading-tight">
+            Mr. Rocha’s English Class: <span class="text-amber-600 dark:text-amber-400">Advent</span>
+          </h1>
+          <p class="text-xs text-slate-600 dark:text-slate-400 font-medium">Interactive CEFR A2 English &amp; Culture Worksheet</p>
+        </div>
+      </div>
+
+      <!-- Header Actions: Theme Toggle & Quick Submit -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Toggle Dark and Light Mode"
+          class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 flex items-center gap-2 shadow-sm transition cursor-pointer"
+        >
+          <i id="theme-icon" class="fa-solid fa-moon text-indigo-600 dark:text-amber-400"></i>
+          <span id="theme-label">Dark Mode</span>
+        </button>
+
+        <button
+          id="header-submit-btn"
+          type="button"
+          onclick="submitWorksheet()"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-md flex items-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Submit &amp; View Results</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Overall Progress Bar -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-3">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+        <span id="progress-step-label">Section 1 of 9: Introduction</span>
+        <span id="progress-percent-label">0% Completed</span>
+      </div>
+      <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden p-0.5">
+        <div
+          id="main-progress-bar"
+          class="h-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-500 to-amber-500 transition-all duration-500"
+          style="width: 11%;"
+        ></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section Quick-Jump Navigation Pills -->
+  <nav id="section-nav-bar" aria-label="Worksheet Sections" class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-4 no-print">
+    <div id="nav-pills-container" class="flex items-center gap-2 overflow-x-auto pb-2">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 0: INTRODUCTION                                   -->
+    <!-- ========================================================= -->
+    <section id="intro-section" class="worksheet-section bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+          <i class="fa-solid fa-star text-amber-500"></i> Welcome &amp; Student Information
+        </span>
+        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Advent Season Unit</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+        Welcome to Mr. Rocha’s English Class: Advent
+      </h2>
+      <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-6">
+        Explore the traditions, stories, and vocabulary of Advent through video, reading, listening, conversation, and interactive puzzles. Please enter your full name and select today’s date from the dropdown calendar before starting.
+      </p>
+
+      <!-- Student Name & Dropdown Calendar Inputs -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div>
+          <label for="student-name" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-2">
+            <i class="fa-solid fa-user-graduate text-blue-600 dark:text-sky-400 mr-1.5"></i>
+            Student Full Name
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            placeholder="Type your first and last name..."
+            class="shiny-blue-box w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium text-base placeholder-slate-400"
+          />
+        </div>
+
+        <div>
+          <label for="worksheet-date" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-2">
+            <i class="fa-solid fa-calendar-days text-blue-600 dark:text-sky-400 mr-1.5"></i>
+            Select Date (Dropdown Calendar)
+          </label>
+          <div class="relative">
+            <input
+              type="date"
+              id="worksheet-date"
+              class="shiny-blue-box w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium text-base cursor-pointer"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Image1: Only shown in the introduction, fits completely and correctly -->
+      <div class="mb-8">
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/70 p-3 flex flex-col items-center justify-center">
+          <img
+            id="img-intro-1"
+            data-basename="Image1"
+            alt="Advent Season Introduction Illustration"
+            class="w-full max-h-[460px] object-contain rounded-xl"
+          />
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <button
+          type="button"
+          onclick="goToSection(1)"
+          class="px-6 py-3.5 rounded-2xl font-bold text-base bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg flex items-center gap-2 transition cursor-pointer"
+        >
+          <span>Start Activity 1</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 1: WATCH VIDEO & WRITE 5 SENTENCES               -->
+    <!-- ========================================================= -->
+    <section id="activity-1-section" class="worksheet-section activity-section hidden bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+          <i class="fa-solid fa-video"></i> Activity 1 &bull; Video Comprehension &amp; Writing
+        </span>
+        <span id="act1-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Not Checked Yet</span>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        Activity 1: Watch &amp; Tell Mr. Rocha
+      </h2>
+      <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+        Watch the video below carefully. Then write <strong>5 complete sentences</strong> about the video to tell Mr. Rocha what you learned.
+      </p>
+
+      <!-- Video1 Container: Full available width, fits completely and correctly -->
+      <div class="w-full rounded-2xl overflow-hidden bg-black border border-slate-300 dark:border-slate-700 shadow-md mb-6">
+        <video
+          id="video-1"
+          data-basename="Video1"
+          controls
+          playsinline
+          preload="metadata"
+          class="w-full h-auto max-h-[540px] object-contain block mx-auto"
+        >
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <!-- Sample Sentence Card -->
+      <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/70 p-4 mb-6 flex items-start gap-3">
+        <i class="fa-solid fa-lightbulb text-amber-500 text-xl mt-0.5"></i>
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">Sample Sentence</p>
+          <p class="text-sm sm:text-base font-medium text-slate-800 dark:text-amber-100 italic">
+            "In the video, families light candles on an Advent wreath each week as they prepare for Christmas."
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Sentence Inputs -->
+      <div id="act1-inputs-container" class="space-y-4 mb-6">
+        <!-- Generated by JS -->
+      </div>
+
+      <!-- Feedback Box -->
+      <div id="act1-feedback" class="hidden rounded-2xl p-4 mb-6 border"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-slate-800">
+        <button
+          type="button"
+          onclick="goToSection(0)"
+          class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 flex items-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Previous Activity</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="act1-check-btn"
+            type="button"
+            onclick="checkActivity1()"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-check-double"></i>
+            <span>Check Answers</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="goToSection(2)"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <span>Next Activity</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 2: READ THE STORY IN IMAGE2 & WRITE 5 SENTENCES  -->
+    <!-- ========================================================= -->
+    <section id="activity-2-section" class="worksheet-section activity-section hidden bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">
+          <i class="fa-solid fa-book-open"></i> Activity 2 &bull; Visual Story Reading
+        </span>
+        <span id="act2-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Not Checked Yet</span>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        Activity 2: Read the Story &amp; Write Five Sentences
+      </h2>
+      <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+        Read the story shown in the image below. Write <strong>five complete sentences</strong> about the story and what you see in the image.
+      </p>
+
+      <!-- Image2 Full Available Width -->
+      <div class="w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-2 mb-6">
+        <img
+          id="img-act-2"
+          data-basename="Image2"
+          alt="Advent Story Image"
+          class="w-full h-auto object-contain rounded-xl block"
+        />
+      </div>
+
+      <!-- 5 Sentence Inputs -->
+      <div id="act2-inputs-container" class="space-y-4 mb-6">
+        <!-- Generated by JS -->
+      </div>
+
+      <!-- Feedback Box -->
+      <div id="act2-feedback" class="hidden rounded-2xl p-4 mb-6 border"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-slate-800">
+        <button
+          type="button"
+          onclick="goToSection(1)"
+          class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 flex items-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Previous Activity</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="act2-check-btn"
+            type="button"
+            onclick="checkActivity2()"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-check-double"></i>
+            <span>Check Answers</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="goToSection(3)"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <span>Next Activity</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 3: FATHER & SON CONVERSATION (CEFR A2, 16 LINES) -->
+    <!-- ========================================================= -->
+    <section id="activity-3-section" class="worksheet-section activity-section hidden bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+          <i class="fa-solid fa-comments"></i> Activity 3 &bull; Dialogue Completion (CEFR A2)
+        </span>
+        <span id="act3-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Not Checked Yet</span>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        Activity 3: Father &amp; Son Conversation About Advent
+      </h2>
+      <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+        Read the father’s part of the conversation and select the son’s matching response from each dropdown menu. Once you choose an option, it will be <strong>crossed out</strong> in the other dropdowns to help you track your choices.
+      </p>
+
+      <!-- Image5 Fitting Completely and Correctly -->
+      <div class="w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-3 mb-6 flex justify-center">
+        <img
+          id="img-act-3"
+          data-basename="Image5"
+          alt="Father and Son Talking About Advent"
+          class="w-full max-h-[380px] object-contain rounded-xl"
+        />
+      </div>
+
+      <!-- 16-Line Dialogue Container (8 Father lines + 8 Son Dropdowns) -->
+      <div id="act3-dialogue-container" class="space-y-5 mb-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Feedback Box -->
+      <div id="act3-feedback" class="hidden rounded-2xl p-4 mb-6 border"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-slate-800">
+        <button
+          type="button"
+          onclick="goToSection(2)"
+          class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 flex items-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Previous Activity</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="act3-check-btn"
+            type="button"
+            onclick="checkActivity3()"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-check-double"></i>
+            <span>Check Answers</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="goToSection(4)"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <span>Next Activity</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 4: LISTEN AND WRITE (AUDIO 1 TO AUDIO 8)         -->
+    <!-- ========================================================= -->
+    <section id="activity-4-section" class="worksheet-section activity-section hidden bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300">
+          <i class="fa-solid fa-headphones"></i> Activity 4 &bull; Listening &amp; Dictation
+        </span>
+        <span id="act4-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Not Checked Yet</span>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        Activity 4: Listen and Write
+      </h2>
+      <p class="text-slate-700 dark:text-slate-300 text-base mb-6">
+        Listen to each audio recording (Audio 1 through Audio 8) and type the exact sentence you hear on the line below each player. Remember capital letters and periods!
+      </p>
+
+      <!-- 8 Audio + Input Items -->
+      <div id="act4-items-container" class="space-y-5 mb-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Feedback Box -->
+      <div id="act4-feedback" class="hidden rounded-2xl p-4 mb-6 border"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-slate-800">
+        <button
+          type="button"
+          onclick="goToSection(3)"
+          class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 flex items-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Previous Activity</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="act4-check-btn"
+            type="button"
+            onclick="checkActivity4()"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-check-double"></i>
+            <span>Check Answers</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="goToSection(5)"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <span>Next Activity</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 6: 28-SQUARE IMAGE PUZZLE (IMAGE4)               -->
+    <!-- ========================================================= -->
+    <section id="activity-6-section" class="worksheet-section activity-section hidden bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+          <i class="fa-solid fa-puzzle-piece"></i> Activity 6 &bull; 28-Square Visual Puzzle
+        </span>
+        <span id="act6-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Not Checked Yet</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">
+            Activity 6: Advent Image Puzzle (28 Squares)
+          </h2>
+          <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base">
+            Drag and drop (or tap a piece and tap a square on mobile/tablet) each of the 28 shuffled squares onto the puzzle board to match the target image.
+          </p>
+        </div>
+
+        <!-- Timer & Do Again Controls -->
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 flex items-center gap-2">
+            <i class="fa-solid fa-stopwatch text-amber-500"></i>
+            <span id="puzzle-timer" class="font-mono font-extrabold text-base text-slate-900 dark:text-white">00:00</span>
+          </div>
+
+          <button
+            id="puzzle-reset-btn"
+            type="button"
+            onclick="resetPuzzle()"
+            class="px-4 py-2.5 rounded-2xl font-bold text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Do Again</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Puzzle Workspace: Target Reference + Board + Piece Tray -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-start">
+        <!-- Target Image Reference (4 cols on lg) -->
+        <div class="lg:col-span-4 bg-slate-100 dark:bg-slate-800/80 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-sky-400 mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-eye"></i> Target Image (Image4)
+          </p>
+          <div class="rounded-xl overflow-hidden border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+            <img id="targetImage4" alt="Target Image4 Reference" class="w-full h-auto block object-cover aspect-[7/4]" />
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+            <strong>Tip:</strong> On a computer, drag any square piece onto the 7&times;4 grid. On a phone or tablet, tap a piece to highlight it, then tap the grid square where it belongs!
+          </p>
+        </div>
+
+        <!-- Main 28-Square Drop Canvas Grid (8 cols on lg) -->
+        <div class="lg:col-span-8 space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                Puzzle Board (7 &times; 4 = 28 Squares)
+              </span>
+              <span id="puzzle-placed-count" class="text-xs font-bold text-blue-600 dark:text-sky-400">0 / 28 Placed</span>
+            </div>
+            <div
+              id="puzzle-board-grid"
+              class="shiny-blue-box grid grid-cols-7 gap-0.5 p-1.5 rounded-2xl bg-slate-200 dark:bg-slate-800"
+            >
+              <!-- 28 Target Slots generated by JS -->
+            </div>
+          </div>
+
+          <!-- Shuffled Pieces Bank -->
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+              Shuffled Pieces Tray (Drag or Tap to Place)
+            </p>
+            <div
+              id="puzzle-pieces-tray"
+              class="grid grid-cols-7 gap-1.5 p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 min-h-[120px]"
+            >
+              <!-- 28 Shuffled Pieces generated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback Box -->
+      <div id="act6-feedback" class="hidden rounded-2xl p-4 mb-6 border"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-slate-800">
+        <button
+          type="button"
+          onclick="goToSection(4)"
+          class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 flex items-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Previous Activity</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="act6-check-btn"
+            type="button"
+            onclick="checkActivity6()"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-check-double"></i>
+            <span>Check Answers</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="goToSection(6)"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <span>Next Activity</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 7: LISTEN, READ & MULTIPLE CHOICE (AUDIO9)       -->
+    <!-- ========================================================= -->
+    <section id="activity-7-section" class="worksheet-section activity-section hidden bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+          <i class="fa-solid fa-book-reader"></i> Activity 7 &bull; Reading &amp; Listening Comprehension
+        </span>
+        <span id="act7-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Not Checked Yet</span>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        Activity 7: Listen and Read — A Family Celebrates Advent
+      </h2>
+      <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+        Listen to Audio 9 while reading the story below, then select the best answer for each of the 6 multiple-choice questions.
+      </p>
+
+      <!-- Audio 9 Player -->
+      <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 p-4 mb-6">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-2">
+          <i class="fa-solid fa-volume-high mr-1.5"></i> Audio 9: Story Narration
+        </label>
+        <audio id="audio-9" data-basename="Audio9" controls preload="metadata" class="w-full"></audio>
+      </div>
+
+      <!-- Reading Passage -->
+      <article class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-5 sm:p-7 mb-8 space-y-4 text-slate-800 dark:text-slate-200 text-base sm:text-lg leading-relaxed">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-indigo-900 dark:text-amber-400">
+          A Family Celebrates Advent
+        </h3>
+        <p>
+          The Garcia family is excited because Advent has started. Advent is the time when many Christians prepare for Christmas. It lasts for four weeks before Christmas Day.
+        </p>
+        <p>
+          Every Sunday evening, the Garcia family gathers in their living room. They have an Advent wreath with four candles. On the first Sunday, they light one candle. On the second Sunday, they light two candles. They continue until all four candles are lit.
+        </p>
+        <p>
+          Maria, the mother, reads a short story about the birth of Jesus. The children, Diego and Sofia, listen carefully. They enjoy learning about the Christmas story. After the reading, the family says a prayer together.
+        </p>
+        <p>
+          The family also has an Advent calendar. Each day, Diego and Sofia open one small door on the calendar. Behind each door, they find a picture, a kind message, or a small treat. The children look forward to this activity every morning.
+        </p>
+        <p>
+          During Advent, the Garcia family tries to help other people. They donate food to a local charity and share toys with children in need. They believe Advent is a time for kindness and giving.
+        </p>
+        <p>
+          As Christmas gets closer, the family feels happy and thankful. They enjoy spending time together and preparing for the special holiday. Advent helps them remember the meaning of Christmas and brings their family closer together.
+        </p>
+      </article>
+
+      <!-- 6 Multiple Choice Questions -->
+      <div id="act7-questions-container" class="space-y-6 mb-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Feedback Box -->
+      <div id="act7-feedback" class="hidden rounded-2xl p-4 mb-6 border"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-slate-800">
+        <button
+          type="button"
+          onclick="goToSection(5)"
+          class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 flex items-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Previous Activity</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="act7-check-btn"
+            type="button"
+            onclick="checkActivity7()"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-check-double"></i>
+            <span>Check Answers</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="goToSection(7)"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <span>Next Activity</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 8: SENTENCE UNSCRAMBLE WITH AUDIO (10 SENTENCES) -->
+    <!-- ========================================================= -->
+    <section id="activity-8-section" class="worksheet-section activity-section hidden bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">
+          <i class="fa-solid fa-shuffle"></i> Activity 8 &bull; Sentence Structure &amp; Audio
+        </span>
+        <span id="act8-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Not Checked Yet</span>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        Activity 8: Unscramble the Advent Sentences
+      </h2>
+      <p class="text-slate-700 dark:text-slate-300 text-base mb-6">
+        Drag and drop (or tap) the shuffled words into the shiny blue sentence box to build each complete Advent sentence. Click the <strong>Listen</strong> button on any item to hear the complete sentence read aloud.
+      </p>
+
+      <!-- 10 Unscramble Cards -->
+      <div id="act8-sentences-container" class="space-y-6 mb-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Feedback Box -->
+      <div id="act8-feedback" class="hidden rounded-2xl p-4 mb-6 border"></div>
+
+      <!-- Check Answers, Navigation & Final Submit -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-slate-800">
+        <button
+          type="button"
+          onclick="goToSection(6)"
+          class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 flex items-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Previous Activity</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="act8-check-btn"
+            type="button"
+            onclick="checkActivity8()"
+            class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-check-double"></i>
+            <span>Check Answers</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="submitWorksheet()"
+            class="px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white shadow-lg flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Submit Worksheet</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- RESULTS DASHBOARD & ANALYTICS                             -->
+    <!-- ========================================================= -->
+    <section id="results-section" class="worksheet-section hidden bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10">
+      <!-- Top Results Banner -->
+      <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 mb-2">
+            <i class="fa-solid fa-award"></i> Official Performance Report
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            Mr. Rocha’s English Class: Advent — Results
+          </h2>
+          <div class="mt-2 flex flex-wrap items-center gap-4 text-sm font-semibold text-slate-700 dark:text-slate-300">
+            <span><i class="fa-solid fa-user text-blue-600 dark:text-sky-400 mr-1.5"></i>Student: <strong id="res-student-name">Student</strong></span>
+            <span><i class="fa-solid fa-calendar-check text-blue-600 dark:text-sky-400 mr-1.5"></i>Date: <strong id="res-student-date">Not Selected</strong></span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <button
+            type="button"
+            onclick="goToSection(7)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Worksheet</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="printResults()"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white shadow-md flex items-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-print"></i>
+            <span>Print Results</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Score Hero & Feedback -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 my-8">
+        <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-purple-700 text-white p-6 shadow-lg flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-blue-100">Overall Worksheet Score</p>
+            <div class="flex items-baseline gap-3 mt-2">
+              <span id="res-overall-percent" class="text-5xl sm:text-6xl font-extrabold">0%</span>
+              <span id="res-overall-grade" class="px-3 py-1 rounded-xl bg-white/20 text-sm font-extrabold">Pending</span>
+            </div>
+            <p id="res-overall-points" class="text-sm font-semibold text-blue-100 mt-2">0 / 60 Total Points</p>
+          </div>
+          <div class="mt-6">
+            <div class="w-full h-3 bg-white/25 rounded-full overflow-hidden">
+              <div id="res-hero-bar" class="h-full bg-amber-300 rounded-full transition-all duration-700" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-6 flex flex-col justify-center">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-chalkboard-user text-amber-500"></i>
+            Teacher Feedback from Mr. Rocha
+          </h3>
+          <p id="res-teacher-feedback" class="text-slate-700 dark:text-slate-200 text-base leading-relaxed">
+            Great effort completing your Advent English activities! Review your detailed score breakdown and personalized study recommendations below.
+          </p>
+        </div>
+      </div>
+
+      <!-- Colorful Charts & Graphs Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Colorful Bar Graph Canvas -->
+        <div class="rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-5">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-chart-column text-indigo-600 dark:text-sky-400"></i>
+            Activity Accuracy Bar Graph (%)
+          </h3>
+          <div class="w-full">
+            <canvas id="results-bar-chart" class="w-full h-64 block"></canvas>
+          </div>
+        </div>
+
+        <!-- Colorful Doughnut / Skill Distribution Chart Canvas -->
+        <div class="rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-5">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-chart-pie text-pink-600 dark:text-pink-400"></i>
+            English Skill Mastery Breakdown
+          </h3>
+          <div class="w-full">
+            <canvas id="results-doughnut-chart" class="w-full h-64 block"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Per-Activity Colorful Progress Bars & Score Cards -->
+      <div class="mb-8">
+        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-list-check text-emerald-600 dark:text-emerald-400"></i>
+          Activity-by-Activity Performance Summary
+        </h3>
+        <div id="res-activities-breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- 8 Specific Personalized Recommendations -->
+      <div class="rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 dark:from-slate-800 dark:via-slate-800 dark:to-indigo-950/60 border border-amber-300 dark:border-indigo-700 p-6 sm:p-8">
+        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+          8 Specific Recommendations Based on Your Answers
+        </h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">
+          Personalized next steps generated from your performance across writing, listening, vocabulary, comprehension, and sentence structure:
+        </p>
+        <div id="res-recommendations-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 8 dynamic recommendations injected here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. SMART MEDIA LOADER (Same-folder files: Image1, Image2, Image4, Image5,
+          Video1, Audio1..Audio9 with automatic extension probing & fallback)
+       ========================================================================= */
+    function resolveMediaSource(element, baseName, extensions) {
+      let index = 0;
+      const candidates = [baseName, ...extensions.map((ext) => `${baseName}.${ext}`)];
+
+      function tryNext() {
+        if (index >= candidates.length) {
+          // Graceful visual fallback for images if offline/preview without local assets
+          if (element.tagName === 'IMG') {
+            element.onerror = null;
+            element.src = `https://placehold.co/960x440/1e293b/f8fafc?text=${encodeURIComponent(baseName + ' (Place in same folder)')}`;
+          }
+          return;
+        }
+        const candidate = candidates[index++];
+        if (element.tagName === 'IMG') {
+          element.onerror = tryNext;
+          element.src = candidate;
+        } else if (element.tagName === 'VIDEO' || element.tagName === 'AUDIO') {
+          element.onerror = tryNext;
+          element.src = candidate;
+        }
+      }
+      tryNext();
+    }
+
+    function initAllMediaFiles() {
+      const imgExts = ['jpg', 'png', 'jpeg', 'webp', 'gif'];
+      const vidExts = ['mp4', 'webm', 'mov', 'ogg'];
+      const audExts = ['mp3', 'wav', 'ogg', 'm4a'];
+
+      document.querySelectorAll('img[data-basename]').forEach((img) => {
+        resolveMediaSource(img, img.dataset.basename, imgExts);
+      });
+
+      document.querySelectorAll('video[data-basename]').forEach((vid) => {
+        resolveMediaSource(vid, vid.dataset.basename, vidExts);
+      });
+
+      document.querySelectorAll('audio[data-basename]').forEach((aud) => {
+        resolveMediaSource(aud, aud.dataset.basename, audExts);
+      });
+    }
+
+    /* =========================================================================
+       2. GLOBAL STATE & SECTION NAVIGATION
+       ========================================================================= */
+    const SECTIONS = [
+      { id: 'intro-section', label: 'Intro', fullTitle: 'Introduction' },
+      { id: 'activity-1-section', label: 'Act 1', fullTitle: 'Activity 1: Video & Writing' },
+      { id: 'activity-2-section', label: 'Act 2', fullTitle: 'Activity 2: Story Image' },
+      { id: 'activity-3-section', label: 'Act 3', fullTitle: 'Activity 3: Conversation' },
+      { id: 'activity-4-section', label: 'Act 4', fullTitle: 'Activity 4: Dictation' },
+      { id: 'activity-6-section', label: 'Act 6', fullTitle: 'Activity 6: 28-Piece Puzzle' },
+      { id: 'activity-7-section', label: 'Act 7', fullTitle: 'Activity 7: Reading & Quiz' },
+      { id: 'activity-8-section', label: 'Act 8', fullTitle: 'Activity 8: Unscramble' },
+      { id: 'results-section', label: 'Results', fullTitle: 'Results & Charts' },
+    ];
+
+    let currentSectionIndex = 0;
+
+    const activityState = {
+      1: { checked: false, score: 0, max: 5, details: [] },
+      2: { checked: false, score: 0, max: 5, details: [] },
+      3: { checked: false, score: 0, max: 8, details: [] },
+      4: { checked: false, score: 0, max: 8, details: [] },
+      6: { checked: false, score: 0, max: 28, details: [] },
+      7: { checked: false, score: 0, max: 6, details: [] },
+      8: { checked: false, score: 0, max: 10, details: [] },
+    };
+
+    function showToast(message, type = 'info') {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      const iconEl = document.getElementById('toast-icon');
+
+      msgEl.textContent = message;
+      iconEl.className =
+        type === 'success'
+          ? 'fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5'
+          : type === 'warning'
+          ? 'fa-solid fa-triangle-exclamation text-amber-400 text-lg mt-0.5'
+          : 'fa-solid fa-circle-info text-blue-400 text-lg mt-0.5';
+
+      banner.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3800);
+    }
+
+    function goToSection(index) {
+      if (index < 0 || index >= SECTIONS.length) return;
+      currentSectionIndex = index;
+
+      SECTIONS.forEach((sec, idx) => {
+        const el = document.getElementById(sec.id);
+        if (el) {
+          if (idx === index) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+      });
+
+      // Start puzzle timer automatically when entering Activity 6 if not locked
+      if (SECTIONS[index].id === 'activity-6-section' && !activityState[6].checked) {
+        startPuzzleTimer();
+      }
+
+      updateProgressAndNav();
+
+      // Always go to the top of the page when advancing or going back
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgressAndNav() {
+      const checkedCount = Object.values(activityState).filter((a) => a.checked).length;
+      const totalActivities = Object.keys(activityState).length;
+      const pct = Math.round((checkedCount / totalActivities) * 100);
+
+      document.getElementById('progress-step-label').textContent = `Section ${currentSectionIndex + 1} of ${SECTIONS.length}: ${SECTIONS[currentSectionIndex].fullTitle}`;
+      document.getElementById('progress-percent-label').textContent = `${checkedCount}/${totalActivities} Activities Checked (${pct}%)`;
+      document.getElementById('main-progress-bar').style.width = `${Math.max(10, pct)}%`;
+
+      const container = document.getElementById('nav-pills-container');
+      container.innerHTML = '';
+
+      SECTIONS.forEach((sec, idx) => {
+        const actNumMatch = sec.id.match(/activity-(\d+)-section/);
+        const actNum = actNumMatch ? Number(actNumMatch[1]) : null;
+        const isChecked = actNum && activityState[actNum]?.checked;
+        const isCurrent = idx === currentSectionIndex;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => goToSection(idx);
+        btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer border ${
+          isCurrent
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
+            : isChecked
+            ? 'bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700'
+            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800'
+        }`;
+
+        btn.innerHTML = `
+          <span>${sec.label}</span>
+          ${isChecked ? '<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>' : ''}
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       3. DARK & LIGHT MODE TOGGLE
+       ========================================================================= */
+    function initThemeToggle() {
+      const btn = document.getElementById('theme-toggle-btn');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+
+      btn.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const isDark = htmlEl.classList.toggle('dark');
+        if (isDark) {
+          icon.className = 'fa-solid fa-sun text-amber-400';
+          label.textContent = 'Light Mode';
+        } else {
+          icon.className = 'fa-solid fa-moon text-indigo-600';
+          label.textContent = 'Dark Mode';
+        }
+        // Redraw charts if results screen is visible so text contrast updates immediately
+        if (!document.getElementById('results-section').classList.contains('hidden')) {
+          renderResultsCharts();
+        }
+      });
+    }
+
+    /* =========================================================================
+       4. ACTIVITY 1 & ACTIVITY 2: 5 SENTENCE WRITERS
+       ========================================================================= */
+    function buildSentenceInputs(containerId, prefix, placeholderBase) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'space-y-1';
+        wrapper.innerHTML = `
+          <label for="${prefix}-sentence-${i}" class="block text-sm font-bold text-slate-800 dark:text-slate-200">
+            Sentence ${i}:
+          </label>
+          <input
+            type="text"
+            id="${prefix}-sentence-${i}"
+            placeholder="${placeholderBase} #${i}..."
+            class="shiny-blue-box w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-medium placeholder-slate-400"
+          />
+          <p id="${prefix}-sentence-${i}-status" class="text-xs font-semibold hidden"></p>
+        `;
+        container.appendChild(wrapper);
+      }
+    }
+
+    function evaluateFreeSentence(rawText) {
+      const text = rawText.trim();
+      if (!text) {
+        return { valid: false, reason: 'Incorrect — No sentence was written.' };
+      }
+      const words = text.split(/\s+/).filter(Boolean);
+      const startsCapital = /^[A-Z]/.test(text);
+      const endsPunctuation = /[.!?]$/.test(text);
+
+      if (words.length < 4) {
+        return {
+          valid: false,
+          reason: 'Needs improvement — Please write a complete sentence with at least 4 words.',
+        };
+      }
+      if (!startsCapital || !endsPunctuation) {
+        return {
+          valid: false,
+          reason: `Almost! Make sure your sentence starts with a capital letter and ends with a period (.).`,
+        };
+      }
+      return {
+        valid: true,
+        reason: 'Correct — Complete, well-punctuated sentence!',
+      };
+    }
+
+    function checkSentenceActivity(actNum, prefix, checkBtnId, badgeId, feedbackId) {
+      if (activityState[actNum].checked) return;
+
+      let score = 0;
+      const details = [];
+
+      for (let i = 1; i <= 5; i++) {
+        const input = document.getElementById(`${prefix}-sentence-${i}`);
+        const statusEl = document.getElementById(`${prefix}-sentence-${i}-status`);
+        const evalRes = evaluateFreeSentence(input.value);
+
+        // Lock input permanently after checking
+        input.readOnly = true;
+        input.disabled = true;
+        input.classList.add('locked-field');
+
+        statusEl.classList.remove('hidden');
+        if (evalRes.valid) {
+          score++;
+          input.classList.add('bg-emerald-50', 'dark:bg-emerald-950/40');
+          statusEl.className = 'text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 mt-1';
+          statusEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${evalRes.reason}`;
+        } else {
+          input.classList.add('bg-rose-50', 'dark:bg-rose-950/40');
+          statusEl.className = 'text-xs font-bold text-rose-700 dark:text-rose-400 flex items-center gap-1.5 mt-1';
+          statusEl.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${evalRes.reason}`;
+        }
+        details.push({ sentence: input.value.trim(), valid: evalRes.valid, reason: evalRes.reason });
+      }
+
+      activityState[actNum].checked = true;
+      activityState[actNum].score = score;
+      activityState[actNum].details = details;
+
+      const checkBtn = document.getElementById(checkBtnId);
+      checkBtn.disabled = true;
+      checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      checkBtn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Checked &amp; Locked</span>';
+
+      const badge = document.getElementById(badgeId);
+      badge.textContent = `Score: ${score} / 5`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+
+      const fb = document.getElementById(feedbackId);
+      fb.classList.remove('hidden');
+      fb.className =
+        'rounded-2xl p-4 mb-6 border border-blue-300 bg-blue-50 dark:bg-blue-950/40 dark:border-blue-800 text-slate-800 dark:text-slate-100';
+      fb.innerHTML = `<strong>Activity ${actNum} Checked:</strong> You earned <strong>${score} out of 5</strong> points. Your sentences are now locked.`;
+
+      updateProgressAndNav();
+      showToast(`Activity ${actNum} checked! Score: ${score}/5`, 'success');
+    }
+
+    function checkActivity1() {
+      checkSentenceActivity(1, 'act1', 'act1-check-btn', 'act1-status-badge', 'act1-feedback');
+    }
+
+    function checkActivity2() {
+      checkSentenceActivity(2, 'act2', 'act2-check-btn', 'act2-status-badge', 'act2-feedback');
+    }
+
+    /* =========================================================================
+       5. ACTIVITY 3: FATHER & SON CONVERSATION (16 LINES, CEFR A2, CROSS-OUT)
+       ========================================================================= */
+    const DIALOGUE_PAIRS = [
+      {
+        id: 'pair1',
+        father: 'Good evening, Leo! Do you know why we put this green wreath on the table today?',
+        son: 'No, Dad. Why is there a wreath with candles on our dining table?',
+      },
+      {
+        id: 'pair2',
+        father: 'Today is the first Sunday of Advent, so we are starting a special four-week season before Christmas.',
+        son: 'Oh, Advent lasts for four weeks! What does the word Advent mean?',
+      },
+      {
+        id: 'pair3',
+        father: 'It means "coming" or "arrival," because Christians prepare their hearts for the birth of Jesus.',
+        son: 'That makes sense. How many candles are on the Advent wreath?',
+      },
+      {
+        id: 'pair4',
+        father: 'There are four candles around the circle, and each candle represents one week of waiting.',
+        son: 'Why are three candles purple and only one candle pink?',
+      },
+      {
+        id: 'pair5',
+        father: 'Purple is a color for prayer and preparation, while the pink candle stands for joy on the third Sunday.',
+        son: 'Which candle are we going to light tonight after dinner?',
+      },
+      {
+        id: 'pair6',
+        father: 'Tonight we light the first purple candle, which is called the Candle of Hope.',
+        son: 'Can my little sister and I help you light the Candle of Hope?',
+      },
+      {
+        id: 'pair7',
+        father: 'Yes, of course! After we light it, we will read a short Bible story and say a family prayer.',
+        son: 'Will we also open the first little door on our Advent calendar tomorrow morning?',
+      },
+      {
+        id: 'pair8',
+        father: 'Yes, you can open one door every morning until December twenty-fourth to count down the days to Christmas!',
+        son: 'Thank you for explaining Advent to me, Dad! I am really excited for Christmas now.',
+      },
+    ];
+
+    // Shuffled options for the Son's part (unnumbered)
+    let shuffledSonOptions = [];
+
+    function strikeThroughText(str) {
+      // Combines Unicode strikethrough overlay so even native OS <select> popups visibly cross out used options
+      return str
+        .split('')
+        .map((ch) => (ch === ' ' ? ' ' : ch + '\u0336'))
+        .join('');
+    }
+
+    function initActivity3() {
+      shuffledSonOptions = [...DIALOGUE_PAIRS]
+        .map((p) => ({ id: p.id, text: p.son }))
+        .sort(() => Math.random() - 0.5);
+
+      const container = document.getElementById('act3-dialogue-container');
+      container.innerHTML = '';
+
+      DIALOGUE_PAIRS.forEach((pair, idx) => {
+        const turnCard = document.createElement('div');
+        turnCard.className =
+          'rounded-2xl p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3';
+
+        // Father's line
+        const fatherRow = document.createElement('div');
+        fatherRow.className = 'flex items-start gap-3';
+        fatherRow.innerHTML = `
+          <div class="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            DAD
+          </div>
+          <div class="bg-indigo-100/80 dark:bg-indigo-950/80 text-slate-900 dark:text-indigo-100 rounded-2xl rounded-tl-none px-4 py-3 text-sm sm:text-base font-medium leading-relaxed flex-1">
+            <span class="block text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1">Father</span>
+            ${pair.father}
+          </div>
+        `;
+
+        // Son's dropdown line (unnumbered options)
+        const sonRow = document.createElement('div');
+        sonRow.className = 'flex items-start gap-3 pl-2 sm:pl-8';
+        sonRow.innerHTML = `
+          <div class="w-9 h-9 rounded-full bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-1">
+            SON
+          </div>
+          <div class="flex-1 space-y-1.5">
+            <label for="act3-select-${idx}" class="block text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              Son (Choose the matching response)
+            </label>
+            <select
+              id="act3-select-${idx}"
+              data-turn-index="${idx}"
+              class="act3-dropdown shiny-blue-box w-full px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm sm:text-base font-medium cursor-pointer"
+            >
+              <option value="">-- Select the son's response --</option>
+            </select>
+            <p id="act3-feedback-${idx}" class="text-xs font-bold hidden"></p>
+          </div>
+        `;
+
+        turnCard.appendChild(fatherRow);
+        turnCard.appendChild(sonRow);
+        container.appendChild(turnCard);
+      });
+
+      // Populate initial dropdown options and attach cross-out listener
+      refreshActivity3Dropdowns();
+
+      document.querySelectorAll('.act3-dropdown').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          refreshActivity3Dropdowns();
+        });
+      });
+    }
+
+    function refreshActivity3Dropdowns() {
+      const dropdowns = Array.from(document.querySelectorAll('.act3-dropdown'));
+      // Map of selected optionId -> turnIndex that chose it
+      const chosenMap = {};
+      dropdowns.forEach((sel) => {
+        if (sel.value) {
+          chosenMap[sel.value] = sel.dataset.turnIndex;
+        }
+      });
+
+      dropdowns.forEach((sel) => {
+        const currentTurn = sel.dataset.turnIndex;
+        const currentVal = sel.value;
+
+        sel.innerHTML = '<option value="">-- Select the son\'s response --</option>';
+
+        shuffledSonOptions.forEach((opt) => {
+          const optionEl = document.createElement('option');
+          optionEl.value = opt.id;
+
+          const usedByOther = chosenMap[opt.id] !== undefined && chosenMap[opt.id] !== currentTurn;
+
+          if (usedByOther) {
+            // Cross out in the next/other dropdowns
+            optionEl.textContent = `✕ ${strikeThroughText(opt.text)}`;
+            optionEl.style.textDecoration = 'line-through';
+            optionEl.style.color = '#94a3b8';
+          } else {
+            optionEl.textContent = opt.text;
+          }
+
+          if (opt.id === currentVal) {
+            optionEl.selected = true;
+          }
+
+          sel.appendChild(optionEl);
+        });
+      });
+    }
+
+    function checkActivity3() {
+      if (activityState[3].checked) return;
+
+      let score = 0;
+      const details = [];
+
+      DIALOGUE_PAIRS.forEach((pair, idx) => {
+        const sel = document.getElementById(`act3-select-${idx}`);
+        const fbEl = document.getElementById(`act3-feedback-${idx}`);
+        const isCorrect = sel.value === pair.id;
+
+        // Lock dropdown
+        sel.disabled = true;
+        sel.classList.add('locked-field');
+
+        fbEl.classList.remove('hidden');
+        if (isCorrect) {
+          score++;
+          sel.classList.add('bg-emerald-50', 'dark:bg-emerald-950/40');
+          fbEl.className = 'text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 mt-1';
+          fbEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Correct response!';
+        } else {
+          sel.classList.add('bg-rose-50', 'dark:bg-rose-950/40');
+          fbEl.className = 'text-xs font-bold text-rose-700 dark:text-rose-400 mt-1';
+          fbEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Incorrect. Correct response: <em>"${pair.son}"</em>`;
+        }
+
+        details.push({ turn: idx + 1, correct: isCorrect });
+      });
+
+      activityState[3].checked = true;
+      activityState[3].score = score;
+      activityState[3].details = details;
+
+      const checkBtn = document.getElementById('act3-check-btn');
+      checkBtn.disabled = true;
+      checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      checkBtn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Checked &amp; Locked</span>';
+
+      const badge = document.getElementById('act3-status-badge');
+      badge.textContent = `Score: ${score} / 8`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+
+      const fb = document.getElementById('act3-feedback');
+      fb.classList.remove('hidden');
+      fb.className =
+        'rounded-2xl p-4 mb-6 border border-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 dark:border-indigo-800 text-slate-800 dark:text-slate-100';
+      fb.innerHTML = `<strong>Activity 3 Checked:</strong> You matched <strong>${score} out of 8</strong> conversation lines correctly.`;
+
+      updateProgressAndNav();
+      showToast(`Activity 3 checked! Score: ${score}/8`, 'success');
+    }
+
+    /* =========================================================================
+       6. ACTIVITY 4: LISTEN AND WRITE (8 DICTATION ITEMS)
+       ========================================================================= */
+    const DICTATION_KEY = [
+      'Advent is a special time before Christmas.',
+      'Many Christians use Advent to prepare for the birth of Jesus.',
+      'Advent lasts for about four weeks.',
+      'Families often light candles on an Advent wreath.',
+      'Each candle has a special meaning, such as hope or peace.',
+      'People may pray, sing songs, and attend church during Advent.',
+      'Children sometimes open an Advent calendar each day.',
+      'Advent is a season of waiting, joy, and celebration.',
+    ];
+
+    function initActivity4() {
+      const container = document.getElementById('act4-items-container');
+      container.innerHTML = '';
+
+      DICTATION_KEY.forEach((sentence, idx) => {
+        const num = idx + 1;
+        const card = document.createElement('div');
+        card.className =
+          'rounded-2xl p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3';
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-cyan-800 dark:text-cyan-300 flex items-center gap-2">
+              <i class="fa-solid fa-volume-high"></i> Audio ${num}
+            </span>
+          </div>
+          <audio id="audio-${num}" data-basename="Audio${num}" controls preload="metadata" class="w-full"></audio>
+          <div class="flex items-center gap-3 pt-1">
+            <span class="font-extrabold text-base text-slate-800 dark:text-slate-200">${num}.</span>
+            <input
+              type="text"
+              id="act4-input-${num}"
+              placeholder="Write what you hear in Audio ${num}..."
+              class="shiny-blue-box flex-1 px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-base font-medium placeholder-slate-400"
+            />
+          </div>
+          <p id="act4-feedback-${num}" class="text-xs font-bold hidden pl-6"></p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function normalizeDictation(str) {
+      return str
+        .trim()
+        .replace(/\s+/g, ' ')
+        .replace(/[.!?]+$/, '')
+        .toLowerCase();
+    }
+
+    function checkActivity4() {
+      if (activityState[4].checked) return;
+
+      let score = 0;
+      const details = [];
+
+      DICTATION_KEY.forEach((correctSentence, idx) => {
+        const num = idx + 1;
+        const input = document.getElementById(`act4-input-${num}`);
+        const fbEl = document.getElementById(`act4-feedback-${num}`);
+        const userVal = input.value.trim();
+
+        const isCorrect =
+          userVal.length > 0 && normalizeDictation(userVal) === normalizeDictation(correctSentence);
+
+        // Lock input
+        input.readOnly = true;
+        input.disabled = true;
+        input.classList.add('locked-field');
+
+        fbEl.classList.remove('hidden');
+        if (isCorrect) {
+          score++;
+          input.classList.add('bg-emerald-50', 'dark:bg-emerald-950/40');
+          fbEl.className = 'text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 pl-6';
+          fbEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Correct! (${correctSentence})`;
+        } else {
+          input.classList.add('bg-rose-50', 'dark:bg-rose-950/40');
+          fbEl.className = 'text-xs font-bold text-rose-700 dark:text-rose-400 pl-6';
+          fbEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Incorrect. Answer Key: <em>"${correctSentence}"</em>`;
+        }
+
+        details.push({ item: num, correct: isCorrect, userVal, expected: correctSentence });
+      });
+
+      activityState[4].checked = true;
+      activityState[4].score = score;
+      activityState[4].details = details;
+
+      const checkBtn = document.getElementById('act4-check-btn');
+      checkBtn.disabled = true;
+      checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      checkBtn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Checked &amp; Locked</span>';
+
+      const badge = document.getElementById('act4-status-badge');
+      badge.textContent = `Score: ${score} / 8`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+
+      const fb = document.getElementById('act4-feedback');
+      fb.classList.remove('hidden');
+      fb.className =
+        'rounded-2xl p-4 mb-6 border border-cyan-300 bg-cyan-50 dark:bg-cyan-950/40 dark:border-cyan-800 text-slate-800 dark:text-slate-100';
+      fb.innerHTML = `<strong>Activity 4 Checked:</strong> You transcribed <strong>${score} out of 8</strong> sentences accurately.`;
+
+      updateProgressAndNav();
+      showToast(`Activity 4 checked! Score: ${score}/8`, 'success');
+    }
+
+    /* =========================================================================
+       7. ACTIVITY 6: 28-SQUARE IMAGE PUZZLE (IMAGE4, 7x4 GRID, TIMER, DO AGAIN)
+       ========================================================================= */
+    const PUZZLE_COLS = 7;
+    const PUZZLE_ROWS = 4;
+    const PUZZLE_TOTAL = PUZZLE_COLS * PUZZLE_ROWS; // 28 squares
+    let resolvedImage4Url = 'Image4.jpg';
+    let boardState = new Array(PUZZLE_TOTAL).fill(null); // stores pieceIndex (0..27) or null
+    let trayPieces = []; // array of pieceIndex (0..27) currently in tray
+    let selectedTile = null; // { location: 'tray'|'board', index: number } for tap-to-place support
+    let puzzleSeconds = 0;
+    let puzzleTimerInterval = null;
+
+    function createFallbackAdventArtwork() {
+      // Renders a rich Advent wreath vector illustration onto a 700x400 canvas if no local Image4 file exists
+      const c = document.createElement('canvas');
+      c.width = 700;
+      c.height = 400;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 700, 400);
+      grad.addColorStop(0, '#1e1b4b');
+      grad.addColorStop(0.5, '#312e81');
+      grad.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 700, 400);
+
+      // Golden stars
+      ctx.fillStyle = '#fde047';
+      for (let i = 0; i < 35; i++) {
+        const x = ((i * 97 + 40) % 680) + 10;
+        const y = ((i * 53 + 25) % 220) + 10;
+        ctx.beginPath();
+        ctx.arc(x, y, (i % 3) + 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Evergreen wreath ring
+      ctx.strokeStyle = '#15803d';
+      ctx.lineWidth = 36;
+      ctx.beginPath();
+      ctx.ellipse(350, 275, 200, 68, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 14;
+      ctx.setLineDash([18, 12]);
+      ctx.beginPath();
+      ctx.ellipse(350, 275, 200, 68, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 4 Advent Candles (3 purple, 1 pink)
+      const candles = [
+        { x: 210, y: 150, color: '#7e22ce' },
+        { x: 300, y: 135, color: '#9333ea' },
+        { x: 400, y: 135, color: '#ec4899' },
+        { x: 490, y: 150, color: '#7e22ce' },
+      ];
+
+      candles.forEach((cd) => {
+        ctx.fillStyle = cd.color;
+        ctx.fillRect(cd.x - 16, cd.y, 32, 110);
+        // Flame
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.ellipse(cd.x, cd.y - 16, 8, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.ellipse(cd.x, cd.y - 14, 4, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ADVENT SEASON', 350, 56);
+
+      return c.toDataURL('image/png');
+    }
+
+    function applyPuzzleSliceStyle(el, pieceIdx) {
+      const col = pieceIdx % PUZZLE_COLS;
+      const row = Math.floor(pieceIdx / PUZZLE_COLS);
+      const posX = (col / (PUZZLE_COLS - 1)) * 100;
+      const posY = (row / (PUZZLE_ROWS - 1)) * 100;
+
+      el.style.backgroundImage = `url("${resolvedImage4Url}")`;
+      el.style.backgroundSize = `${PUZZLE_COLS * 100}% ${PUZZLE_ROWS * 100}%`;
+      el.style.backgroundPosition = `${posX}% ${posY}%`;
+      el.style.backgroundRepeat = 'no-repeat';
+    }
+
+    function syncPuzzleImageSource(newUrl) {
+      resolvedImage4Url = newUrl;
+      const targetImg = document.getElementById('targetImage4');
+      if (targetImg) {
+        targetImg.src = resolvedImage4Url;
+      }
+      document.querySelectorAll('[data-piece-idx]').forEach((tileEl) => {
+        const pIdx = Number(tileEl.dataset.pieceIdx);
+        applyPuzzleSliceStyle(tileEl, pIdx);
+      });
+    }
+
+    function initActivity6() {
+      // Immediately render all 28 pieces and target image right away (never waiting on image onload)
+      syncPuzzleImageSource('Image4.jpg');
+      resetPuzzle(false);
+
+      // Probe local Image4 extensions asynchronously and update background-image seamlessly
+      const candidates = ['Image4.jpg', 'Image4.png', 'Image4.jpeg', 'Image4.webp', 'Image4'];
+      let idx = 0;
+      const probe = new Image();
+
+      function tryNextCandidate() {
+        if (idx >= candidates.length) {
+          syncPuzzleImageSource(createFallbackAdventArtwork());
+          return;
+        }
+        const candidateUrl = candidates[idx++];
+        probe.onload = () => {
+          if (probe.naturalWidth > 0) {
+            syncPuzzleImageSource(candidateUrl);
+          } else {
+            tryNextCandidate();
+          }
+        };
+        probe.onerror = () => {
+          tryNextCandidate();
+        };
+        probe.src = candidateUrl;
+      }
+
+      tryNextCandidate();
+    }
+
+    function startPuzzleTimer() {
+      if (puzzleTimerInterval || activityState[6].checked) return;
+      puzzleTimerInterval = setInterval(() => {
+        puzzleSeconds++;
+        const mins = String(Math.floor(puzzleSeconds / 60)).padStart(2, '0');
+        const secs = String(puzzleSeconds % 60).padStart(2, '0');
+        document.getElementById('puzzle-timer').textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function stopPuzzleTimer() {
+      clearInterval(puzzleTimerInterval);
+      puzzleTimerInterval = null;
+    }
+
+    function resetPuzzle(autoStartTimer = true) {
+      if (activityState[6].checked) return;
+      stopPuzzleTimer();
+      puzzleSeconds = 0;
+      document.getElementById('puzzle-timer').textContent = '00:00';
+      selectedTile = null;
+
+      boardState = new Array(PUZZLE_TOTAL).fill(null);
+      trayPieces = Array.from({ length: PUZZLE_TOTAL }, (_, i) => i).sort(() => Math.random() - 0.5);
+
+      renderPuzzle();
+      if (autoStartTimer) {
+        startPuzzleTimer();
+      }
+    }
+
+    function renderPuzzle() {
+      const boardGrid = document.getElementById('puzzle-board-grid');
+      const trayGrid = document.getElementById('puzzle-pieces-tray');
+      boardGrid.innerHTML = '';
+      trayGrid.innerHTML = '';
+
+      let placedCount = 0;
+
+      // Render 28 target slots on board
+      for (let slotIdx = 0; slotIdx < PUZZLE_TOTAL; slotIdx++) {
+        const pieceIdx = boardState[slotIdx];
+        if (pieceIdx !== null) placedCount++;
+
+        const slotEl = document.createElement('div');
+        slotEl.className =
+          'puzzle-slot relative rounded-md overflow-hidden border border-slate-400/60 dark:border-slate-600 bg-white/70 dark:bg-slate-900/70 flex items-center justify-center';
+        slotEl.dataset.slotIndex = slotIdx;
+
+        // Drag-over & drop handlers
+        slotEl.addEventListener('dragover', (e) => {
+          if (activityState[6].checked) return;
+          e.preventDefault();
+        });
+
+        slotEl.addEventListener('drop', (e) => {
+          if (activityState[6].checked) return;
+          e.preventDefault();
+          const payload = e.dataTransfer.getData('text/plain');
+          if (!payload) return;
+          const src = JSON.parse(payload);
+          movePuzzlePiece(src, { location: 'board', index: slotIdx });
+        });
+
+        // Tap-to-place handler for mobile/tablet
+        slotEl.addEventListener('click', () => {
+          if (activityState[6].checked) return;
+          startPuzzleTimer();
+          if (selectedTile) {
+            movePuzzlePiece(selectedTile, { location: 'board', index: slotIdx });
+            selectedTile = null;
+          } else if (pieceIdx !== null) {
+            selectedTile = { location: 'board', index: slotIdx };
+            renderPuzzle();
+          }
+        });
+
+        if (pieceIdx !== null) {
+          const pieceDiv = document.createElement('div');
+          pieceDiv.dataset.pieceIdx = pieceIdx;
+          pieceDiv.setAttribute('role', 'img');
+          pieceDiv.setAttribute('aria-label', `Puzzle Piece ${pieceIdx + 1}`);
+          pieceDiv.draggable = !activityState[6].checked;
+          pieceDiv.className = 'puzzle-piece w-full h-full block';
+          applyPuzzleSliceStyle(pieceDiv, pieceIdx);
+
+          if (
+            selectedTile &&
+            selectedTile.location === 'board' &&
+            selectedTile.index === slotIdx
+          ) {
+            slotEl.classList.add('selected-tile');
+          }
+
+          if (activityState[6].checked) {
+            const isRightSpot = pieceIdx === slotIdx;
+            slotEl.classList.add(
+              'ring-2',
+              isRightSpot ? 'ring-emerald-500' : 'ring-rose-500'
+            );
+          }
+
+          pieceDiv.addEventListener('dragstart', (e) => {
+            if (activityState[6].checked) return;
+            startPuzzleTimer();
+            e.dataTransfer.setData(
+              'text/plain',
+              JSON.stringify({ location: 'board', index: slotIdx })
+            );
+          });
+
+          slotEl.appendChild(pieceDiv);
+        } else {
+          slotEl.innerHTML = `<span class="text-[10px] font-bold text-slate-400 select-none">${slotIdx + 1}</span>`;
+        }
+
+        boardGrid.appendChild(slotEl);
+      }
+
+      // Allow dropping pieces back onto tray
+      trayGrid.ondragover = (e) => {
+        if (activityState[6].checked) return;
+        e.preventDefault();
+      };
+      trayGrid.ondrop = (e) => {
+        if (activityState[6].checked) return;
+        e.preventDefault();
+        const payload = e.dataTransfer.getData('text/plain');
+        if (!payload) return;
+        const src = JSON.parse(payload);
+        if (src.location === 'board') {
+          const pIdx = boardState[src.index];
+          if (pIdx !== null) {
+            boardState[src.index] = null;
+            trayPieces.push(pIdx);
+            selectedTile = null;
+            renderPuzzle();
+          }
+        }
+      };
+
+      // Render shuffled pieces in tray
+      trayPieces.forEach((pieceIdx, trayPos) => {
+        const pieceWrap = document.createElement('div');
+        pieceWrap.dataset.pieceIdx = pieceIdx;
+        pieceWrap.setAttribute('role', 'img');
+        pieceWrap.setAttribute('aria-label', 'Shuffled Puzzle Piece');
+        pieceWrap.draggable = !activityState[6].checked;
+        pieceWrap.className =
+          'puzzle-piece puzzle-slot rounded-md overflow-hidden border border-slate-400 dark:border-slate-600 shadow-sm bg-white dark:bg-slate-900';
+        applyPuzzleSliceStyle(pieceWrap, pieceIdx);
+
+        if (
+          selectedTile &&
+          selectedTile.location === 'tray' &&
+          selectedTile.index === trayPos
+        ) {
+          pieceWrap.classList.add('selected-tile');
+        }
+
+        pieceWrap.addEventListener('dragstart', (e) => {
+          if (activityState[6].checked) return;
+          startPuzzleTimer();
+          e.dataTransfer.setData(
+            'text/plain',
+            JSON.stringify({ location: 'tray', index: trayPos })
+          );
+        });
+
+        pieceWrap.addEventListener('click', () => {
+          if (activityState[6].checked) return;
+          startPuzzleTimer();
+          if (
+            selectedTile &&
+            selectedTile.location === 'tray' &&
+            selectedTile.index === trayPos
+          ) {
+            selectedTile = null;
+          } else {
+            selectedTile = { location: 'tray', index: trayPos };
+          }
+          renderPuzzle();
+        });
+
+        trayGrid.appendChild(pieceWrap);
+      });
+
+      document.getElementById('puzzle-placed-count').textContent = `${placedCount} / ${PUZZLE_TOTAL} Placed`;
+    }
+
+    function movePuzzlePiece(src, dest) {
+      startPuzzleTimer();
+      if (dest.location !== 'board') return;
+
+      if (src.location === 'tray') {
+        const pieceIdx = trayPieces[src.index];
+        if (pieceIdx === undefined) return;
+        const existingOnBoard = boardState[dest.index];
+        boardState[dest.index] = pieceIdx;
+        trayPieces.splice(src.index, 1);
+        if (existingOnBoard !== null) {
+          trayPieces.push(existingOnBoard);
+        }
+      } else if (src.location === 'board') {
+        if (src.index === dest.index) return;
+        const temp = boardState[dest.index];
+        boardState[dest.index] = boardState[src.index];
+        boardState[src.index] = temp;
+      }
+
+      renderPuzzle();
+    }
+
+    function checkActivity6() {
+      if (activityState[6].checked) return;
+      stopPuzzleTimer();
+
+      let score = 0;
+      for (let i = 0; i < PUZZLE_TOTAL; i++) {
+        if (boardState[i] === i) {
+          score++;
+        }
+      }
+
+      activityState[6].checked = true;
+      activityState[6].score = score;
+      selectedTile = null;
+
+      // Lock Do Again and Check Answers buttons
+      const resetBtn = document.getElementById('puzzle-reset-btn');
+      resetBtn.disabled = true;
+      resetBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      const checkBtn = document.getElementById('act6-check-btn');
+      checkBtn.disabled = true;
+      checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      checkBtn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Checked &amp; Locked</span>';
+
+      const badge = document.getElementById('act6-status-badge');
+      badge.textContent = `Score: ${score} / 28`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+
+      renderPuzzle();
+
+      const fb = document.getElementById('act6-feedback');
+      fb.classList.remove('hidden');
+      fb.className =
+        'rounded-2xl p-4 mb-6 border border-amber-300 bg-amber-50 dark:bg-amber-950/40 dark:border-amber-800 text-slate-800 dark:text-slate-100';
+      fb.innerHTML = `<strong>Activity 6 Checked:</strong> You placed <strong>${score} out of 28</strong> puzzle squares in their exact positions in <strong>${document.getElementById('puzzle-timer').textContent}</strong>. Green outlines show correct tiles; red outlines show misplaced tiles.`;
+
+      updateProgressAndNav();
+      showToast(`Activity 6 checked! Score: ${score}/28`, 'success');
+    }
+
+    /* =========================================================================
+       8. ACTIVITY 7: LISTEN, READ & MULTIPLE CHOICE (6 QUESTIONS)
+       ========================================================================= */
+    const MCQ_QUESTIONS = [
+      {
+        num: 1,
+        question: 'Why does the Garcia family light more candles each Sunday?',
+        options: {
+          A: 'To decorate the house',
+          B: 'To count the weeks of Advent',
+          C: 'To save electricity',
+          D: 'To celebrate New Year',
+        },
+        answer: 'B',
+      },
+      {
+        num: 2,
+        question: 'What can you conclude about Diego and Sofia from the text?',
+        options: {
+          A: 'They do not like Christmas.',
+          B: 'They are afraid of the candles.',
+          C: 'They enjoy Advent activities.',
+          D: 'They never help other people.',
+        },
+        answer: 'C',
+      },
+      {
+        num: 3,
+        question: 'How does the Advent calendar help the children celebrate Advent?',
+        options: {
+          A: 'It gives them a way to count the days and enjoy daily surprises.',
+          B: 'It teaches them how to cook.',
+          C: 'It helps them do homework.',
+          D: 'It tells them when school starts.',
+        },
+        answer: 'A',
+      },
+      {
+        num: 4,
+        question: 'Why does the family donate food and share toys?',
+        options: {
+          A: 'They have too many things.',
+          B: 'They want to move to another city.',
+          C: 'They are preparing for summer.',
+          D: 'They believe Advent is a time for kindness and giving.',
+        },
+        answer: 'D',
+      },
+      {
+        num: 5,
+        question: 'Which activity helps the family learn about the meaning of Christmas?',
+        options: {
+          A: 'Opening gifts',
+          B: 'Watching television',
+          C: 'Reading stories about the birth of Jesus',
+          D: 'Buying decorations',
+        },
+        answer: 'C',
+      },
+      {
+        num: 6,
+        question: 'What is the main idea of the text?',
+        options: {
+          A: 'The Garcia family celebrates Advent with traditions, faith, and kindness.',
+          B: 'Advent is only about receiving treats.',
+          C: 'Christmas happens four times every year.',
+          D: 'The family spends all its time shopping.',
+        },
+        answer: 'A',
+      },
+    ];
+
+    function initActivity7() {
+      const container = document.getElementById('act7-questions-container');
+      container.innerHTML = '';
+
+      MCQ_QUESTIONS.forEach((q) => {
+        const card = document.createElement('div');
+        card.id = `act7-qcard-${q.num}`;
+        card.className =
+          'shiny-blue-box rounded-2xl p-5 bg-white dark:bg-slate-800/80 space-y-3';
+
+        let optionsHtml = '';
+        Object.entries(q.options).forEach(([letter, text]) => {
+          optionsHtml += `
+            <label
+              id="act7-opt-${q.num}-${letter}"
+              class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-blue-50/70 dark:hover:bg-slate-700/70 cursor-pointer transition"
+            >
+              <input
+                type="radio"
+                name="act7-q-${q.num}"
+                value="${letter}"
+                class="w-4 h-4 text-blue-600 focus:ring-blue-500 cursor-pointer"
+              />
+              <span class="font-extrabold text-sm text-indigo-700 dark:text-sky-400">${letter}.</span>
+              <span class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100">${text}</span>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <p class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">
+            ${q.num}. ${q.question}
+          </p>
+          <div class="space-y-2">
+            ${optionsHtml}
+          </div>
+          <p id="act7-qfb-${q.num}" class="text-xs font-bold hidden pt-1"></p>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function checkActivity7() {
+      if (activityState[7].checked) return;
+
+      let score = 0;
+      const details = [];
+
+      MCQ_QUESTIONS.forEach((q) => {
+        const radios = document.querySelectorAll(`input[name="act7-q-${q.num}"]`);
+        let chosen = '';
+        radios.forEach((r) => {
+          if (r.checked) chosen = r.value;
+          r.disabled = true; // Lock radio buttons
+        });
+
+        const isCorrect = chosen === q.answer;
+        if (isCorrect) score++;
+
+        // Highlight options
+        Object.keys(q.options).forEach((letter) => {
+          const optLabel = document.getElementById(`act7-opt-${q.num}-${letter}`);
+          optLabel.classList.add('locked-field');
+          if (letter === q.answer) {
+            optLabel.classList.add('bg-emerald-100', 'dark:bg-emerald-950/60', 'border-emerald-500');
+          } else if (letter === chosen && chosen !== q.answer) {
+            optLabel.classList.add('bg-rose-100', 'dark:bg-rose-950/60', 'border-rose-500');
+          }
+        });
+
+        const qfb = document.getElementById(`act7-qfb-${q.num}`);
+        qfb.classList.remove('hidden');
+        if (isCorrect) {
+          qfb.className = 'text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 pt-1';
+          qfb.innerHTML = `<i class="fa-solid fa-circle-check"></i> Correct! (${q.answer})`;
+        } else {
+          qfb.className = 'text-xs font-bold text-rose-700 dark:text-rose-400 flex items-center gap-1.5 pt-1';
+          qfb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Incorrect. Correct answer: ${q.answer}. ${q.options[q.answer]}`;
+        }
+
+        details.push({ question: q.num, correct: isCorrect });
+      });
+
+      activityState[7].checked = true;
+      activityState[7].score = score;
+      activityState[7].details = details;
+
+      const checkBtn = document.getElementById('act7-check-btn');
+      checkBtn.disabled = true;
+      checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      checkBtn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Checked &amp; Locked</span>';
+
+      const badge = document.getElementById('act7-status-badge');
+      badge.textContent = `Score: ${score} / 6`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+
+      const fb = document.getElementById('act7-feedback');
+      fb.classList.remove('hidden');
+      fb.className =
+        'rounded-2xl p-4 mb-6 border border-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 dark:border-emerald-800 text-slate-800 dark:text-slate-100';
+      fb.innerHTML = `<strong>Activity 7 Checked:</strong> You answered <strong>${score} out of 6</strong> comprehension questions correctly.`;
+
+      updateProgressAndNav();
+      showToast(`Activity 7 checked! Score: ${score}/6`, 'success');
+    }
+
+    /* =========================================================================
+       9. ACTIVITY 8: 10 SHUFFLED A2 ADVENT SENTENCES + AUDIO READ ALOUD
+       ========================================================================= */
+    const UNSCRAMBLE_SENTENCES = [
+      'Advent starts four weeks before Christmas Day.',
+      'Families light one candle every Sunday evening.',
+      'The Advent wreath has four colorful candles.',
+      'Children open a small door every morning.',
+      'People sing Christmas songs during the Advent season.',
+      'Many families read stories about baby Jesus.',
+      'Advent is a time for peace and hope.',
+      'We share food and toys with people in need.',
+      'The pink candle brings joy on the third Sunday.',
+      'Everyone feels happy as Christmas gets closer.',
+    ];
+
+    const scrambleState = UNSCRAMBLE_SENTENCES.map((sentence) => {
+      const words = sentence.split(' ');
+      let shuffled = [...words].sort(() => Math.random() - 0.5);
+      // Ensure shuffled order differs from original
+      if (shuffled.join(' ') === sentence) {
+        shuffled.reverse();
+      }
+      return {
+        target: sentence,
+        bank: shuffled.map((w, i) => ({ id: `${i}-${w}`, word: w })),
+        answer: [],
+      };
+    });
+
+    function speakSentence(index) {
+      const text = UNSCRAMBLE_SENTENCES[index];
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio speech is not supported in this browser.', 'warning');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function initActivity8() {
+      const container = document.getElementById('act8-sentences-container');
+      container.innerHTML = '';
+
+      scrambleState.forEach((item, sIdx) => {
+        const card = document.createElement('div');
+        card.className =
+          'rounded-2xl p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3';
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-rose-700 dark:text-rose-400">
+              Sentence ${sIdx + 1} of 10
+            </span>
+            <button
+              type="button"
+              onclick="speakSentence(${sIdx})"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <i class="fa-solid fa-volume-high"></i>
+              <span>Listen to Sentence</span>
+            </button>
+          </div>
+
+          <!-- Shiny Blue Answer Drop Zone -->
+          <div
+            id="act8-answer-zone-${sIdx}"
+            class="shiny-blue-box min-h-[54px] p-2.5 rounded-2xl bg-white dark:bg-slate-900 flex flex-wrap items-center gap-2"
+          ></div>
+
+          <!-- Shuffled Word Bank -->
+          <div
+            id="act8-bank-zone-${sIdx}"
+            class="min-h-[46px] p-2 rounded-xl bg-slate-200/70 dark:bg-slate-950/60 flex flex-wrap items-center gap-2"
+          ></div>
+
+          <p id="act8-fb-${sIdx}" class="text-xs font-bold hidden"></p>
+        `;
+
+        container.appendChild(card);
+        renderScrambleRow(sIdx);
+      });
+    }
+
+    function renderScrambleRow(sIdx) {
+      const state = scrambleState[sIdx];
+      const answerZone = document.getElementById(`act8-answer-zone-${sIdx}`);
+      const bankZone = document.getElementById(`act8-bank-zone-${sIdx}`);
+      const locked = activityState[8].checked;
+
+      answerZone.innerHTML = '';
+      bankZone.innerHTML = '';
+
+      // Allow drop into answer zone
+      answerZone.ondragover = (e) => {
+        if (!locked) e.preventDefault();
+      };
+      answerZone.ondrop = (e) => {
+        if (locked) return;
+        e.preventDefault();
+        const data = e.dataTransfer.getData('text/plain');
+        if (!data) return;
+        const parsed = JSON.parse(data);
+        if (parsed.sIdx !== sIdx) return;
+        if (parsed.from === 'bank') {
+          const token = state.bank.splice(parsed.idx, 1)[0];
+          if (token) state.answer.push(token);
+          renderScrambleRow(sIdx);
+        }
+      };
+
+      // Allow drop back into bank zone
+      bankZone.ondragover = (e) => {
+        if (!locked) e.preventDefault();
+      };
+      bankZone.ondrop = (e) => {
+        if (locked) return;
+        e.preventDefault();
+        const data = e.dataTransfer.getData('text/plain');
+        if (!data) return;
+        const parsed = JSON.parse(data);
+        if (parsed.sIdx !== sIdx) return;
+        if (parsed.from === 'answer') {
+          const token = state.answer.splice(parsed.idx, 1)[0];
+          if (token) state.bank.push(token);
+          renderScrambleRow(sIdx);
+        }
+      };
+
+      if (state.answer.length === 0) {
+        answerZone.innerHTML =
+          '<span class="text-xs text-slate-400 italic px-2 select-none">Drag or tap words below to build the sentence here...</span>';
+      } else {
+        state.answer.forEach((tok, idx) => {
+          const chip = createWordChip(tok.word, sIdx, 'answer', idx, locked);
+          answerZone.appendChild(chip);
+        });
+      }
+
+      if (state.bank.length === 0) {
+        bankZone.innerHTML =
+          '<span class="text-xs text-slate-400 italic px-2 select-none">All words placed! Tap any word above to move it back.</span>';
+      } else {
+        state.bank.forEach((tok, idx) => {
+          const chip = createWordChip(tok.word, sIdx, 'bank', idx, locked);
+          bankZone.appendChild(chip);
+        });
+      }
+    }
+
+    function createWordChip(word, sIdx, from, idx, locked) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = word;
+      btn.draggable = !locked;
+      btn.className = `word-chip px-3.5 py-2 rounded-xl text-sm font-bold shadow-sm border transition ${
+        locked
+          ? 'locked-chip bg-slate-200 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 cursor-not-allowed'
+          : from === 'answer'
+          ? 'bg-blue-600 text-white border-blue-700 hover:bg-blue-500 cursor-pointer'
+          : 'bg-white text-slate-900 border-slate-300 hover:bg-amber-50 dark:bg-slate-800 dark:text-white dark:border-slate-600 cursor-pointer'
+      }`;
+
+      if (!locked) {
+        btn.ondragstart = (e) => {
+          e.dataTransfer.setData('text/plain', JSON.stringify({ sIdx, from, idx }));
+        };
+        // Tap / click moves word immediately between bank and answer box
+        btn.onclick = () => {
+          const state = scrambleState[sIdx];
+          if (from === 'bank') {
+            const token = state.bank.splice(idx, 1)[0];
+            if (token) state.answer.push(token);
+          } else {
+            const token = state.answer.splice(idx, 1)[0];
+            if (token) state.bank.push(token);
+          }
+          renderScrambleRow(sIdx);
+        };
+      }
+
+      return btn;
+    }
+
+    function checkActivity8() {
+      if (activityState[8].checked) return;
+
+      let score = 0;
+      const details = [];
+
+      scrambleState.forEach((item, sIdx) => {
+        const built = item.answer.map((t) => t.word).join(' ');
+        const isCorrect = built === item.target;
+        if (isCorrect) score++;
+
+        const answerZone = document.getElementById(`act8-answer-zone-${sIdx}`);
+        const fbEl = document.getElementById(`act8-fb-${sIdx}`);
+        fbEl.classList.remove('hidden');
+
+        if (isCorrect) {
+          answerZone.classList.add('bg-emerald-50', 'dark:bg-emerald-950/40');
+          fbEl.className = 'text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5';
+          fbEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Correct!`;
+        } else {
+          answerZone.classList.add('bg-rose-50', 'dark:bg-rose-950/40');
+          fbEl.className = 'text-xs font-bold text-rose-700 dark:text-rose-400';
+          fbEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Incorrect. Correct sentence: <em>"${item.target}"</em>`;
+        }
+
+        details.push({ sentenceNum: sIdx + 1, correct: isCorrect, built, expected: item.target });
+      });
+
+      activityState[8].checked = true;
+      activityState[8].score = score;
+      activityState[8].details = details;
+
+      // Re-render rows in locked mode
+      scrambleState.forEach((_, sIdx) => renderScrambleRow(sIdx));
+
+      const checkBtn = document.getElementById('act8-check-btn');
+      checkBtn.disabled = true;
+      checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      checkBtn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Checked &amp; Locked</span>';
+
+      const badge = document.getElementById('act8-status-badge');
+      badge.textContent = `Score: ${score} / 10`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+
+      const fb = document.getElementById('act8-feedback');
+      fb.classList.remove('hidden');
+      fb.className =
+        'rounded-2xl p-4 mb-6 border border-rose-300 bg-rose-50 dark:bg-rose-950/40 dark:border-rose-800 text-slate-800 dark:text-slate-100';
+      fb.innerHTML = `<strong>Activity 8 Checked:</strong> You unscrambled <strong>${score} out of 10</strong> sentences correctly.`;
+
+      updateProgressAndNav();
+      showToast(`Activity 8 checked! Score: ${score}/10`, 'success');
+    }
+
+    /* =========================================================================
+       10. SUBMIT WORKSHEET, RESULTS ANALYTICS, COLORFUL CHARTS & 8 RECOMMENDATIONS
+       ========================================================================= */
+    function submitWorksheet() {
+      // Allow submitting even if user has not completed or checked all activities!
+      // For any unchecked activity, compute current live score without locking so results are accurate.
+      const snapshot = getLiveScoresSnapshot();
+
+      const studentName = document.getElementById('student-name').value.trim() || 'Student (Name Not Entered)';
+      const studentDate = document.getElementById('worksheet-date').value || 'Date Not Selected';
+
+      document.getElementById('res-student-name').textContent = studentName;
+      document.getElementById('res-student-date').textContent = studentDate;
+
+      const totalEarned = snapshot.reduce((acc, item) => acc + item.score, 0);
+      const totalMax = snapshot.reduce((acc, item) => acc + item.max, 0);
+      const overallPct = Math.round((totalEarned / totalMax) * 100);
+
+      document.getElementById('res-overall-percent').textContent = `${overallPct}%`;
+      document.getElementById('res-overall-points').textContent = `${totalEarned} / ${totalMax} Total Points`;
+      document.getElementById('res-hero-bar').style.width = `${overallPct}%`;
+
+      let gradeLabel = 'Keep Practicing';
+      let teacherFeedback = '';
+      if (overallPct >= 90) {
+        gradeLabel = 'Outstanding (A)';
+        teacherFeedback = `Fantastic work, ${studentName}! You demonstrated strong mastery of Advent vocabulary, reading comprehension, listening dictation, and English sentence structure. Mr. Rocha is proud of your dedication!`;
+      } else if (overallPct >= 75) {
+        gradeLabel = 'Great Job (B)';
+        teacherFeedback = `Well done, ${studentName}! You have a solid understanding of the Advent unit and CEFR A2 English skills. Review the recommendations below to polish any remaining details.`;
+      } else if (overallPct >= 50) {
+        gradeLabel = 'Good Effort (C)';
+        teacherFeedback = `Good start, ${studentName}! You completed key parts of the Advent worksheet. Use the 8 targeted recommendations below to strengthen your listening, writing, and sentence order.`;
+      } else {
+        gradeLabel = 'Developing';
+        teacherFeedback = `Thank you for submitting your work, ${studentName}. Remember you can complete and check each activity before submitting to maximize your score. Follow Mr. Rocha's 8 recommendations below to build your skills step by step.`;
+      }
+
+      document.getElementById('res-overall-grade').textContent = gradeLabel;
+      document.getElementById('res-teacher-feedback').textContent = teacherFeedback;
+
+      // Render colorful per-activity cards & progress bars
+      const breakdownContainer = document.getElementById('res-activities-breakdown');
+      breakdownContainer.innerHTML = '';
+
+      const palette = [
+        { bar: 'from-blue-500 to-indigo-600', badge: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300' },
+        { bar: 'from-purple-500 to-fuchsia-600', badge: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300' },
+        { bar: 'from-indigo-500 to-cyan-600', badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300' },
+        { bar: 'from-cyan-500 to-teal-600', badge: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300' },
+        { bar: 'from-amber-500 to-orange-600', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' },
+        { bar: 'from-emerald-500 to-green-600', badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' },
+        { bar: 'from-rose-500 to-pink-600', badge: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300' },
+      ];
+
+      snapshot.forEach((item, idx) => {
+        const pct = Math.round((item.score / item.max) * 100);
+        const colors = palette[idx % palette.length];
+        const card = document.createElement('div');
+        card.className =
+          'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${item.title}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${colors.badge}">
+              ${item.score} / ${item.max} (${pct}%)
+            </span>
+          </div>
+          <div class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r ${colors.bar}" style="width: ${pct}%;"></div>
+          </div>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-300">
+            Status: <strong>${item.checked ? 'Checked & Locked' : 'Submitted Unchecked'}</strong> &bull; ${item.summary}
+          </p>
+        `;
+        breakdownContainer.appendChild(card);
+      });
+
+      // Generate 8 specific recommendations tailored to user's actual answers & results
+      generate8Recommendations(snapshot, studentName, studentDate);
+
+      // Navigate to results section and draw colorful charts
+      goToSection(SECTIONS.length - 1);
+      setTimeout(() => {
+        renderResultsCharts(snapshot);
+      }, 60);
+    }
+
+    function getLiveScoresSnapshot() {
+      // Activity 1
+      let s1 = activityState[1].score;
+      if (!activityState[1].checked) {
+        s1 = 0;
+        for (let i = 1; i <= 5; i++) {
+          const val = document.getElementById(`act1-sentence-${i}`)?.value || '';
+          if (evaluateFreeSentence(val).valid) s1++;
+        }
+      }
+
+      // Activity 2
+      let s2 = activityState[2].score;
+      if (!activityState[2].checked) {
+        s2 = 0;
+        for (let i = 1; i <= 5; i++) {
+          const val = document.getElementById(`act2-sentence-${i}`)?.value || '';
+          if (evaluateFreeSentence(val).valid) s2++;
+        }
+      }
+
+      // Activity 3
+      let s3 = activityState[3].score;
+      if (!activityState[3].checked) {
+        s3 = 0;
+        DIALOGUE_PAIRS.forEach((pair, idx) => {
+          const val = document.getElementById(`act3-select-${idx}`)?.value || '';
+          if (val === pair.id) s3++;
+        });
+      }
+
+      // Activity 4
+      let s4 = activityState[4].score;
+      if (!activityState[4].checked) {
+        s4 = 0;
+        DICTATION_KEY.forEach((ans, idx) => {
+          const val = document.getElementById(`act4-input-${idx + 1}`)?.value || '';
+          if (val.trim() && normalizeDictation(val) === normalizeDictation(ans)) s4++;
+        });
+      }
+
+      // Activity 6
+      let s6 = activityState[6].score;
+      if (!activityState[6].checked) {
+        s6 = 0;
+        for (let i = 0; i < PUZZLE_TOTAL; i++) {
+          if (boardState[i] === i) s6++;
+        }
+      }
+
+      // Activity 7
+      let s7 = activityState[7].score;
+      if (!activityState[7].checked) {
+        s7 = 0;
+        MCQ_QUESTIONS.forEach((q) => {
+          const checkedRadio = document.querySelector(`input[name="act7-q-${q.num}"]:checked`);
+          if (checkedRadio && checkedRadio.value === q.answer) s7++;
+        });
+      }
+
+      // Activity 8
+      let s8 = activityState[8].score;
+      if (!activityState[8].checked) {
+        s8 = 0;
+        scrambleState.forEach((item) => {
+          if (item.answer.map((t) => t.word).join(' ') === item.target) s8++;
+        });
+      }
+
+      return [
+        { act: 1, title: 'Activity 1: Video & Writing', score: s1, max: 5, checked: activityState[1].checked, summary: '5 descriptive sentences about Video 1' },
+        { act: 2, title: 'Activity 2: Story Image Writing', score: s2, max: 5, checked: activityState[2].checked, summary: '5 sentences based on Image 2 story' },
+        { act: 3, title: 'Activity 3: Father & Son Dialogue', score: s3, max: 8, checked: activityState[3].checked, summary: '8 A2 conversational responses' },
+        { act: 4, title: 'Activity 4: Listening Dictation', score: s4, max: 8, checked: activityState[4].checked, summary: '8 audio transcription sentences' },
+        { act: 6, title: 'Activity 6: 28-Square Puzzle', score: s6, max: 28, checked: activityState[6].checked, summary: '28 visual tiles of Image 4' },
+        { act: 7, title: 'Activity 7: Reading & Quiz', score: s7, max: 6, checked: activityState[7].checked, summary: '6 comprehension questions on Audio 9' },
+        { act: 8, title: 'Activity 8: Sentence Unscramble', score: s8, max: 10, checked: activityState[8].checked, summary: '10 A2 Advent word-order sentences' },
+      ];
+    }
+
+    function generate8Recommendations(snapshot, studentName, studentDate) {
+      const byAct = {};
+      snapshot.forEach((s) => {
+        byAct[s.act] = s;
+      });
+
+      const recs = [
+        // 1. Writing & Punctuation (Act 1)
+        byAct[1].score < 5
+          ? `1. Video Writing Mechanics (Activity 1 — ${byAct[1].score}/5): Practice writing 5 full sentences about the Advent video, ensuring every sentence begins with a capital letter, includes a subject and verb, and ends with a period.`
+          : `1. Advanced Video Summarizing (Activity 1 — 5/5): Excellent sentence accuracy! Challenge yourself next by connecting two ideas using conjunctions like "because," "while," or "so."`,
+
+        // 2. Visual Reading Comprehension (Act 2)
+        byAct[2].score < 5
+          ? `2. Visual Story Details (Activity 2 — ${byAct[2].score}/5): Re-read the text inside Image 2 carefully and write complete sentences describing who is in the story, what they do, and why Advent matters to them.`
+          : `2. Descriptive Vocabulary Expansion (Activity 2 — 5/5): Strong reading-to-writing transfer! Try incorporating vivid Advent adjectives such as "peaceful," "hopeful," and "generous" in future compositions.`,
+
+        // 3. Conversational Turn-Taking (Act 3)
+        byAct[3].score < 7
+          ? `3. Dialogue Context Clues (Activity 3 — ${byAct[3].score}/8): Focus on question words ("Why," "How many," "Which") in the father's lines to match each question with the exact logical answer from the son.`
+          : `3. Conversational Fluency (Activity 3 — ${byAct[3].score}/8): Great job following A2 dialogue flow! Practice reading both the father and son roles aloud to build natural speaking rhythm.`,
+
+        // 4. Listening & Spelling Accuracy (Act 4)
+        byAct[4].score < 7
+          ? `4. Audio Dictation & Spelling (Activity 4 — ${byAct[4].score}/8): Replay Audios 1–8 and pause after every 3 words. Pay special attention to Advent spelling words like "wreath," "Christians," "candles," and "celebration."`
+          : `4. Precision Listening Mastery (Activity 4 — ${byAct[4].score}/8): Your dictation accuracy is impressive! Keep listening to short English passages daily to sharpen ear-to-text speed.`,
+
+        // 5. Visual Spatial Attention (Act 6)
+        byAct[6].score < 24
+          ? `5. Visual Pattern & Edge Matching (Activity 6 — ${byAct[6].score}/28): When solving the 28-square Advent puzzle, start with the four corners and border edges first, comparing colors and lines against the target Image 4.`
+          : `5. Visual Observation Excellence (Activity 6 — ${byAct[6].score}/28): Sharp visual focus! Use the same attention to detail when proofreading English texts for missing letters or punctuation.`,
+
+        // 6. Reading Main Idea & Inference (Act 7)
+        byAct[7].score < 5
+          ? `6. Reading for Main Idea & Inference (Activity 7 — ${byAct[7].score}/6): Re-read "A Family Celebrates Advent" while listening to Audio 9, and underline key evidence showing why the Garcia family lights candles and donates food.`
+          : `6. Strong Reading Comprehension (Activity 7 — ${byAct[7].score}/6): You accurately identified both specific details and the main theme of kindness and tradition in the Garcia family story.`,
+
+        // 7. English Word Order & Syntax (Act 8)
+        byAct[8].score < 8
+          ? `7. Subject–Verb–Object Word Order (Activity 8 — ${byAct[8].score}/10): Use the "Listen to Sentence" audio button in Activity 8, then place the capitalized word first, followed by the verb, and end with the word carrying the period.`
+          : `7. Sentence Syntax Mastery (Activity 8 — ${byAct[8].score}/10): Your command of English word order is strong! Try creating 5 original Advent sentences of your own using the same clear structure.`,
+
+        // 8. Study Habits & Completion Discipline
+        snapshot.some((s) => !s.checked) || studentName.includes('Not Entered') || studentDate.includes('Not Selected')
+          ? `8. Worksheet Completion Habits: Make sure your full name and dropdown calendar date are filled in, and click "Check Answers" inside every activity so you receive immediate item-by-item feedback.`
+          : `8. Consistent Study Habits: You completed and checked all sections with your name and date properly recorded—keep up this organized study routine throughout Mr. Rocha’s English class!`,
+      ];
+
+      const listContainer = document.getElementById('res-recommendations-list');
+      listContainer.innerHTML = '';
+
+      const badgeColors = [
+        'bg-blue-600',
+        'bg-purple-600',
+        'bg-indigo-600',
+        'bg-cyan-600',
+        'bg-amber-600',
+        'bg-emerald-600',
+        'bg-rose-600',
+        'bg-teal-600',
+      ];
+
+      recs.forEach((rec, i) => {
+        const card = document.createElement('div');
+        card.className =
+          'rounded-2xl p-4 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-sm flex items-start gap-3';
+        card.innerHTML = `
+          <span class="w-7 h-7 rounded-full ${badgeColors[i]} text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            ${i + 1}
+          </span>
+          <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
+            ${rec.replace(/^\d+\.\s*/, '')}
+          </p>
+        `;
+        listContainer.appendChild(card);
+      });
+    }
+
+    function renderResultsCharts(snapshot = getLiveScoresSnapshot()) {
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#f1f5f9' : '#1e293b';
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.2)' : 'rgba(100, 116, 139, 0.2)';
+
+      // 1. Colorful Bar Graph on Canvas
+      const barCanvas = document.getElementById('results-bar-chart');
+      const dpr = window.devicePixelRatio || 1;
+      const barRect = barCanvas.getBoundingClientRect();
+      barCanvas.width = (barRect.width || 480) * dpr;
+      barCanvas.height = 260 * dpr;
+      const bCtx = barCanvas.getContext('2d');
+      bCtx.scale(dpr, dpr);
+
+      const W = barRect.width || 480;
+      const H = 260;
+      bCtx.clearRect(0, 0, W, H);
+
+      const padLeft = 42;
+      const padRight = 16;
+      const padTop = 22;
+      const padBottom = 42;
+      const chartW = W - padLeft - padRight;
+      const chartH = H - padTop - padBottom;
+
+      // Grid lines (0%, 25%, 50%, 75%, 100%)
+      bCtx.font = 'bold 11px Inter, sans-serif';
+      bCtx.textAlign = 'right';
+      bCtx.textBaseline = 'middle';
+      [0, 25, 50, 75, 100].forEach((val) => {
+        const y = padTop + chartH - (val / 100) * chartH;
+        bCtx.strokeStyle = gridColor;
+        bCtx.lineWidth = 1;
+        bCtx.beginPath();
+        bCtx.moveTo(padLeft, y);
+        bCtx.lineTo(W - padRight, y);
+        bCtx.stroke();
+
+        bCtx.fillStyle = textColor;
+        bCtx.fillText(`${val}%`, padLeft - 6, y);
+      });
+
+      const barColors = ['#3b82f6', '#a855f7', '#6366f1', '#06b6d4', '#f59e0b', '#10b981', '#f43f5e'];
+      const labels = ['Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 6', 'Act 7', 'Act 8'];
+      const slotW = chartW / snapshot.length;
+      const barW = Math.min(38, slotW * 0.6);
+
+      snapshot.forEach((item, idx) => {
+        const pct = Math.round((item.score / item.max) * 100);
+        const barH = Math.max(4, (pct / 100) * chartH);
+        const x = padLeft + idx * slotW + (slotW - barW) / 2;
+        const y = padTop + chartH - barH;
+
+        bCtx.fillStyle = barColors[idx % barColors.length];
+        bCtx.beginPath();
+        bCtx.roundRect(x, y, barW, barH, [8, 8, 0, 0]);
+        bCtx.fill();
+
+        // Percentage label above bar
+        bCtx.fillStyle = textColor;
+        bCtx.textAlign = 'center';
+        bCtx.font = 'bold 11px Inter, sans-serif';
+        bCtx.fillText(`${pct}%`, x + barW / 2, y - 9);
+
+        // X-axis label
+        bCtx.fillText(labels[idx], x + barW / 2, padTop + chartH + 18);
+      });
+
+      // 2. Colorful Doughnut Skill Breakdown Chart on Canvas
+      const pieCanvas = document.getElementById('results-doughnut-chart');
+      const pieRect = pieCanvas.getBoundingClientRect();
+      pieCanvas.width = (pieRect.width || 480) * dpr;
+      pieCanvas.height = 260 * dpr;
+      const pCtx = pieCanvas.getContext('2d');
+      pCtx.scale(dpr, dpr);
+
+      const PW = pieRect.width || 480;
+      const PH = 260;
+      pCtx.clearRect(0, 0, PW, PH);
+
+      const skills = [
+        {
+          name: 'Writing (Act 1 & 2)',
+          pct: Math.round(((snapshot[0].score + snapshot[1].score) / 10) * 100),
+          color: '#8b5cf6',
+        },
+        {
+          name: 'Dialogue (Act 3)',
+          pct: Math.round((snapshot[2].score / 8) * 100),
+          color: '#3b82f6',
+        },
+        {
+          name: 'Listening (Act 4)',
+          pct: Math.round((snapshot[3].score / 8) * 100),
+          color: '#06b6d4',
+        },
+        {
+          name: 'Visual Puzzle (Act 6)',
+          pct: Math.round((snapshot[4].score / 28) * 100),
+          color: '#f59e0b',
+        },
+        {
+          name: 'Reading (Act 7)',
+          pct: Math.round((snapshot[5].score / 6) * 100),
+          color: '#10b981',
+        },
+        {
+          name: 'Grammar Order (Act 8)',
+          pct: Math.round((snapshot[6].score / 10) * 100),
+          color: '#f43f5e',
+        },
+      ];
+
+      const totalSkillWeight = skills.reduce((sum, s) => sum + Math.max(5, s.pct), 0);
+      const cx = Math.min(125, PW * 0.28);
+      const cy = PH / 2;
+      const outerR = Math.min(88, cx - 14);
+      const innerR = outerR * 0.54;
+
+      let startAngle = -Math.PI / 2;
+      skills.forEach((sk) => {
+        const sliceAngle = (Math.max(5, sk.pct) / totalSkillWeight) * Math.PI * 2;
+        pCtx.beginPath();
+        pCtx.arc(cx, cy, outerR, startAngle, startAngle + sliceAngle);
+        pCtx.arc(cx, cy, innerR, startAngle + sliceAngle, startAngle, true);
+        pCtx.closePath();
+        pCtx.fillStyle = sk.color;
+        pCtx.fill();
+        startAngle += sliceAngle;
+      });
+
+      // Center label inside doughnut
+      const avgPct = Math.round(skills.reduce((a, b) => a + b.pct, 0) / skills.length);
+      pCtx.fillStyle = textColor;
+      pCtx.textAlign = 'center';
+      pCtx.textBaseline = 'middle';
+      pCtx.font = 'extrabold 20px Inter, sans-serif';
+      pCtx.fillText(`${avgPct}%`, cx, cy - 6);
+      pCtx.font = 'bold 10px Inter, sans-serif';
+      pCtx.fillText('AVG SKILL', cx, cy + 12);
+
+      // Legend on right side
+      const legendX = cx + outerR + 24;
+      let legendY = 34;
+      pCtx.textAlign = 'left';
+      skills.forEach((sk) => {
+        pCtx.fillStyle = sk.color;
+        pCtx.beginPath();
+        pCtx.roundRect(legendX, legendY - 6, 13, 13, 4);
+        pCtx.fill();
+
+        pCtx.fillStyle = textColor;
+        pCtx.font = 'bold 12px Inter, sans-serif';
+        pCtx.fillText(`${sk.name}: ${sk.pct}%`, legendX + 20, legendY + 1);
+        legendY += 36;
+      });
+    }
+
+    function printResults() {
+      // Ensure page scrolls to top before triggering print dialog so print starts at the top
+      window.scrollTo(0, 0);
+      setTimeout(() => {
+        window.print();
+      }, 100);
+    }
+
+    /* =========================================================================
+       11. BOOTSTRAP ON WINDOW LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Default today's date in dropdown calendar while keeping it fully selectable
+      const dateInput = document.getElementById('worksheet-date');
+      if (dateInput && !dateInput.value) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+
+      initThemeToggle();
+      buildSentenceInputs('act1-inputs-container', 'act1', 'Write sentence about the video');
+      buildSentenceInputs('act2-inputs-container', 'act2', 'Write sentence about the story image');
+      initActivity3();
+      initActivity4();
+      initActivity6();
+      initActivity7();
+      initActivity8();
+      initAllMediaFiles();
+      updateProgressAndNav();
+    });
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('results-section').classList.contains('hidden')) {
+        renderResultsCharts();
+      }
+    });
+  </script>
+</body>
+</html>
